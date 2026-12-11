@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#bdeeff">
+  <title>Little Explorer | Educational Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <div class="sky-decor decor-one">☁️</div>
+    <div class="sky-decor decor-two">☁️</div>
+    <div class="sun">☀️</div>
+    <header class="topbar">
+      <div class="brand-mini">🧭 Little Explorer</div>
+      <div class="top-actions">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="bm">BM</button>
+        <button id="soundToggle" class="round-btn" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="welcome">A LITTLE WORLD OF BIG DISCOVERIES</p>
+          <h1>Little <span>Explorer</span></h1>
+          <p class="tagline" data-i18n="tagline">Learn, Play & Explore!</p>
+          <p class="intro" data-i18n="intro">Come along on a colourful learning adventure. Are you ready, little explorer?</p>
+          <button id="playBtn" class="primary-btn"><span>▶</span> <span data-i18n="play">Let's Play!</span></button>
+          <div class="home-links">
+            <button id="howBtn" class="soft-btn">📖 <span data-i18n="how">How to Play</span></button>
+            <button id="resetBtn" class="soft-btn">↻ <span data-i18n="reset">Reset Stars</span></button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Cartoon explorer friends">
+          <div class="rainbow">🌈</div>
+          <div class="explorer explorer-boy">🧒🏻<small>🎒</small></div>
+          <div class="explorer explorer-girl">👧🏻<small>🧭</small></div>
+          <div class="buddy bunny">🐰</div>
+          <div class="buddy fox">🦊</div>
+          <div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="flower flower-a">🌼</div><div class="flower flower-b">🌷</div>
+        </div>
+      </div>
+      <div class="home-footer"><span>⭐ <b id="homeStars">0</b> <span data-i18n="starsCollected">stars collected</span></span><span data-i18n="age">Made for little learners aged 4–6</span></div>
+    </section>
+
+    <section id="worldScreen" class="screen hidden">
+      <div class="section-heading">
+        <button class="back-btn" data-go-home>← <span data-i18n="home">Home</span></button>
+        <div><p class="eyebrow" data-i18n="chooseAdventure">CHOOSE YOUR ADVENTURE</p><h2 data-i18n="pickWorld">Which world shall we explore?</h2></div>
+        <div class="star-pill">⭐ <b id="worldStars">0</b></div>
+      </div>
+      <div class="world-grid">
+        <button class="world-card abc" data-world="abc"><span class="world-emoji">🔤</span><strong>ABC Garden</strong><small data-i18n="abcSub">Letters & words</small><span class="world-play" data-i18n="explore">Explore →</span></button>
+        <button class="world-card numbers" data-world="numbers"><span class="world-emoji">🔢</span><strong>Number Valley</strong><small data-i18n="numSub">Count & learn</small><span class="world-play" data-i18n="explore">Explore →</span></button>
+        <button class="world-card animals" data-world="animals"><span class="world-emoji">🦁</span><strong>Animal Forest</strong><small data-i18n="animalSub">Meet the animals</small><span class="world-play" data-i18n="explore">Explore →</span></button>
+        <button class="world-card colours" data-world="colours"><span class="world-emoji">🎨</span><strong>Colour Island</strong><small data-i18n="colourSub">Colours & shapes</small><span class="world-play" data-i18n="explore">Explore →</span></button>
+      </div>
+      <p class="helper-note" data-i18n="worldNote">Choose a world, complete a little challenge and earn stars!</p>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-top">
+        <button id="worldBackBtn" class="back-btn">← <span data-i18n="worlds">Worlds</span></button>
+        <div class="game-title"><span id="gameIcon">🔤</span><b id="gameWorldName">ABC Garden</b></div>
+        <div class="star-pill">⭐ <b id="gameStars">0</b></div>
+      </div>
+      <div class="game-card">
+        <div class="progress-line"><div id="progressFill"></div></div>
+        <p id="roundLabel" class="eyebrow">CHALLENGE 1 OF 5</p>
+        <h2 id="question">Find the letter A</h2>
+        <p id="questionHint" class="question-hint">Tap the correct answer.</p>
+        <div id="promptVisual" class="prompt-visual">🍎</div>
+        <div id="answerGrid" class="answer-grid"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-card">
+        <div class="celebrate">🎉 ⭐ 🎈</div>
+        <h2 data-i18n="wellDone">Wonderful work!</h2>
+        <p id="resultMessage">You finished this world!</p>
+        <div class="earned-stars" id="earnedStars">⭐⭐⭐⭐⭐</div>
+        <p class="result-total">⭐ <b id="resultTotal">0</b> <span data-i18n="totalStars">total stars</span></p>
+        <button id="againBtn" class="primary-btn" data-i18n="playAgain">Play Again</button>
+        <button id="worldsBtn" class="soft-btn" data-i18n="backWorlds">Back to Worlds</button>
+      </div>
+    </section>
+
+    <dialog id="howDialog" class="how-dialog">
+      <button id="closeDialog" class="dialog-close">✕</button>
+      <h2 data-i18n="howTitle">How to Play</h2>
+      <ol>
+        <li data-i18n="how1">Choose one of the four learning worlds.</li>
+        <li data-i18n="how2">Read or listen to the question.</li>
+        <li data-i18n="how3">Tap the answer you think is correct.</li>
+        <li data-i18n="how4">Collect stars and have fun learning!</li>
+      </ol>
+    </dialog>
+    <footer class="site-footer">Little Explorer <span>•</span> Learn, Play & Explore! <span>•</span> 2023</footer>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
